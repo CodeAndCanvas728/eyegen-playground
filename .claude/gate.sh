@@ -6,7 +6,7 @@ set -euo pipefail
 
 # The repo root, following symlinks: the caller is external code this repo
 # does not control.
-script="${BASH_SOURCE[0]}"
+script="${BASH_SOURCE[0]:-$0}"  # `bash -c "$(cat gate.sh)" <path>` (pr-gate) leaves BASH_SOURCE empty; $0 is the path then
 while [ -L "$script" ]; do
   dir="$(cd -P -- "$(dirname -- "$script")" && pwd)"
   script="$(readlink -- "$script")"
