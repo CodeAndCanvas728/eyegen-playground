@@ -5,6 +5,11 @@ All notable changes to EyeGen are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project uses [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.1] - 2026-12-11
+
+### Changed
+- **`CLAUDE.md` is now only `@AGENTS.md`; its project guide moved to `PROJECT.md`, which `AGENTS.md` imports.** Why: `AGENTS.md` is the entry point every harness reads, but `CLAUDE.md` held this project's Setup, Running and Architecture text where only Claude Code saw it. The text is now in `PROJECT.md` unchanged, and `AGENTS.md` carries a "Project guide" section with `@PROJECT.md`, so Claude Code and Gemini load it and other harnesses are told to read it. It could not go into `AGENTS.md` itself: the repo's 300-line file limit (`.claude/gate.sh` and pre-commit) would fail at 423 lines. The `Documentation` section of the old `CLAUDE.md` is not repeated; the one in `AGENTS.md` already says the same and more. Gotcha: `code-review-graph install` can write a block back into `CLAUDE.md`; nothing here guards against it. No code changed.
+
 ## [0.6.0] - 2026-11-09
 
 ### Fixed
