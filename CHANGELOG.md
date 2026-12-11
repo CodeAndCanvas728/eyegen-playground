@@ -5,6 +5,11 @@ All notable changes to EyeGen are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project uses [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.1] - 2026-12-11
+
+### Fixed
+- **`.claude/gate.sh` runs when the PR hook runs it.** The hook runs the base branch's gate as `bash -c "<script>" <path>`, which leaves `BASH_SOURCE` empty. The gate read `${BASH_SOURCE[0]}` under `set -u`, so it died with "unbound variable" before any check ran and no PR could be opened from an agent session. It now reads `${BASH_SOURCE[0]:-$0}`: in the hook's form `$0` is the script path, and run directly it behaves as before (checked both: exit 0, 393 tests pass). No check changed.
+
 ## [0.6.0] - 2026-11-09
 
 ### Fixed
