@@ -1,7 +1,5 @@
 # Project guide
 
-Setup, running and architecture of this repository, moved unchanged from `CLAUDE.md`.
-
 ## Setup
 
 ```bash
