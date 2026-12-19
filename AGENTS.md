@@ -248,6 +248,13 @@ escalation, not suppression.
 
 Prior history 1.0.0–1.3.0 is preserved in the full `AGENT_COMMANDMENTS` reference.
 
+---
+
+## Project guide
+Setup, running and architecture are in `PROJECT.md`; read it before working on the code.
+@PROJECT.md
+
+---
 
 ## Project context (Esper)
 Project: mygen-playground · Stack: Python
